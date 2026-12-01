@@ -1,4 +1,5 @@
 package id.ac.itera.laporkampus
 
-fun sayHello(to: String): String =
-    "Hello, $to!"
+fun sapaan(): String {
+    return "LaporKampus berjalan di ${getPlatform().name}"
+}
