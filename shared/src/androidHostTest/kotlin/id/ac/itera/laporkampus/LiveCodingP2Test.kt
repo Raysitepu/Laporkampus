@@ -249,4 +249,29 @@ class LiveCodingP2Test {
 
         assertEquals("merah", warna(status))
     }
+    @Test
+    fun ujiAdaFoto() {
+        val laporan = Laporan(
+            7,
+            "Proyektor mati",
+            "GKU 1 R201",
+            null
+        )
+
+        val denganFoto = laporan.copy(
+            fotoUrl = "foto.jpg"
+        )
+
+        val fotoKosong = laporan.copy(
+            fotoUrl = ""
+        )
+
+        println("Tanpa foto: ${laporan.adaFoto()}")
+        println("Dengan foto: ${denganFoto.adaFoto()}")
+        println("Foto kosong: ${fotoKosong.adaFoto()}")
+
+        assertEquals(false, laporan.adaFoto())
+        assertEquals(true, denganFoto.adaFoto())
+        assertEquals(false, fotoKosong.adaFoto())
+    }
 }
