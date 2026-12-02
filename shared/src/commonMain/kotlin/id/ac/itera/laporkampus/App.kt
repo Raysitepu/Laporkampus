@@ -1,12 +1,12 @@
 package id.ac.itera.laporkampus
 
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import id.ac.itera.laporkampus.ui.LayarUtama
+import id.ac.itera.laporkampus.ui.SapaanPelapor
 
 @Composable
 fun App() {
@@ -16,7 +16,11 @@ fun App() {
                 .fillMaxSize()
                 .safeContentPadding()
         ) {
-            LayarUtama()
+            Box(
+                contentAlignment = Alignment.Center
+            ) {
+                SapaanPelapor("Ray")
+            }
         }
     }
 }
