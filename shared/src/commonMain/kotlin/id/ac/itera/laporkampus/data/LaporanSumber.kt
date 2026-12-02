@@ -21,7 +21,7 @@ suspend fun ambilLaporan(id: Int): Laporan {
 }
 
 suspend fun ambilRiwayat(id: Int): List<String> {
-    delay(800)
+    delay(1500)
 
     return listOf(
         "Dikirim 08.10",
