@@ -7,3 +7,8 @@ import androidx.compose.runtime.Composable
 fun SapaanPelapor(nama: String = "Pelapor") {
     Text(text = "Halo, $nama!")
 }
+
+@Composable
+fun TampilSapaan() {
+    SapaanPelapor("Ray")
+}
