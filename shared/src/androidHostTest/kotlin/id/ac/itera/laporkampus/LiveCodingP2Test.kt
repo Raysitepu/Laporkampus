@@ -175,13 +175,25 @@ class LiveCodingP2Test {
     fun ujiFlowCollect() = runBlocking {
         val aliran = pantauStatus(7)
 
-        println("Sebelum collect")
+        val waktuPertama = measureTimeMillis {
+            println("Collect pertama")
 
-        aliran.collect { status ->
-            println(status.label())
+            aliran.collect { status ->
+                println(status.label())
+            }
         }
 
-        println("Sesudah collect")
+        val waktuKedua = measureTimeMillis {
+            println("Collect kedua")
+
+            aliran.collect { status ->
+                println(status.label())
+            }
+        }
+
+        println("Waktu collect pertama: $waktuPertama ms")
+        println("Waktu collect kedua: $waktuKedua ms")
+        println("Total waktu: ${waktuPertama + waktuKedua} ms")
     }
 
     // Langkah 9 - Flow Operators
