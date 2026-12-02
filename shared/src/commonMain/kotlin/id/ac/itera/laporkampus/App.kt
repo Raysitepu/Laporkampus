@@ -6,7 +6,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import id.ac.itera.laporkampus.ui.SapaanPelapor
+import id.ac.itera.laporkampus.ui.TombolAksi
 
 @Composable
 fun App() {
@@ -19,7 +19,7 @@ fun App() {
             Box(
                 contentAlignment = Alignment.Center
             ) {
-                SapaanPelapor("Ray")
+                TombolAksi()
             }
         }
     }
