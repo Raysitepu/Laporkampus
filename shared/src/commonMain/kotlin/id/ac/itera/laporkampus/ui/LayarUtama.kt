@@ -36,6 +36,11 @@ val contoh = listOf(
 
 @Composable
 fun LayarUtama() {
+
+    val laporanAktif = contoh
+        .filter { it.status !is StatusLaporan.Selesai }
+        .sortedByDescending { it.id }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -52,7 +57,7 @@ fun LayarUtama() {
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            items(contoh, key = { it.id }) { laporan ->
+            items(laporanAktif, key = { it.id }) { laporan ->
                 KartuLaporan(laporan = laporan)
             }
         }
