@@ -200,11 +200,11 @@ class LiveCodingP2Test {
     @Test
     fun ujiFlowOperator() = runBlocking {
         pantauStatus(7)
-            .filter {
-                it !is StatusLaporan.Baru
-            }
             .map {
                 it.label()
+            }
+            .filter {
+                it != StatusLaporan.Baru.label()
             }
             .onEach {
                 println("Log: $it")
