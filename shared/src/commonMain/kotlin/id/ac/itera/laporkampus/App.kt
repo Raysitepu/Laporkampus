@@ -1,29 +1,22 @@
 package id.ac.itera.laporkampus
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import id.ac.itera.laporkampus.ui.LayarUtama
 
 @Composable
-fun App() = MaterialTheme {
-    var tampil by remember { mutableStateOf(false) }
-
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text("LaporKampus")
-
-        Button(onClick = { tampil = !tampil }) {
-            Text("Cek platform")
-        }
-
-        AnimatedVisibility(tampil) {
-            Text(sapaan())
+fun App() {
+    MaterialTheme {
+        Surface(
+            modifier = Modifier
+                .fillMaxSize()
+                .safeContentPadding()
+        ) {
+            LayarUtama()
         }
     }
 }
