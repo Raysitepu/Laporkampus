@@ -19,7 +19,7 @@ fun App() {
             Box(
                 contentAlignment = Alignment.Center
             ) {
-                LayarUtama()
+                LayarPerbandingan()
             }
         }
     }

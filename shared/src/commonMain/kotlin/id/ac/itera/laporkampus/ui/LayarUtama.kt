@@ -10,29 +10,23 @@ import androidx.compose.ui.unit.dp
 import id.ac.itera.laporkampus.model.Laporan
 import id.ac.itera.laporkampus.model.StatusLaporan
 
-val contoh = listOf(
+val contoh = List(200) { index ->
     Laporan(
-        1,
-        "Proyektor mati",
-        "GKU 1 R201",
-        null,
-        StatusLaporan.Baru
-    ),
-    Laporan(
-        2,
-        "AC rusak",
-        "GKU 2 R102",
-        null,
-        StatusLaporan.Diproses("Pak Joko")
-    ),
-    Laporan(
-        3,
-        "Lampu kelas mati",
-        "Gedung E",
-        null,
-        StatusLaporan.Selesai("Sudah diperbaiki")
+        id = index + 1,
+        judul = "Laporan ${index + 1}",
+        lokasi = "Gedung ${(index % 5) + 1}",
+        fotoUrl = null,
+        status = when (index % 3) {
+            0 -> StatusLaporan.Baru
+
+            1 -> StatusLaporan.Diproses("Pak Joko")
+
+            else -> StatusLaporan.Selesai(
+                "Sudah diperbaiki"
+            )
+        }
     )
-)
+}
 
 @Composable
 fun LayarUtama() {
