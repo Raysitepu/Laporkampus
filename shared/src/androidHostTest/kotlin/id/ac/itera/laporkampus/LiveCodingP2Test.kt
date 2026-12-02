@@ -233,4 +233,20 @@ class LiveCodingP2Test {
             gagal
         )
     }
+    @Test
+    fun ujiStatusDitolak() {
+        val status = StatusLaporan.Ditolak(
+            "Data laporan tidak lengkap"
+        )
+
+        println(status.label())
+        println(warna(status))
+
+        assertEquals(
+            "Ditolak: Data laporan tidak lengkap",
+            status.label()
+        )
+
+        assertEquals("merah", warna(status))
+    }
 }
