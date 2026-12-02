@@ -21,9 +21,14 @@ fun App() {
             Box(
                 contentAlignment = Alignment.Center
             ) {
-                BarisLokasi(
-                    lokasi = "GKU 1 R201",
-                    waktu = "08.30"
+                FotoLaporan(
+                    laporan = Laporan(
+                        1,
+                        "Proyektor mati",
+                        "GKU 1 R201",
+                        null
+                    ),
+                    labelDiAtas = true
                 )
             }
         }

@@ -31,14 +31,22 @@ fun FotoAtauKosong(fotoUrl: String?) {
 }
 
 @Composable
-fun FotoLaporan(laporan: Laporan) {
+fun FotoLaporan(
+    laporan: Laporan,
+    labelDiAtas: Boolean = true
+) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(160.dp),
         contentAlignment = Alignment.TopEnd
     ) {
-        FotoAtauKosong(laporan.fotoUrl)
-        LabelStatus(laporan.status)
+        if (labelDiAtas) {
+            FotoAtauKosong(laporan.fotoUrl)
+            LabelStatus(laporan.status)
+        } else {
+            LabelStatus(laporan.status)
+            FotoAtauKosong(laporan.fotoUrl)
+        }
     }
 }
