@@ -7,13 +7,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun LayarDaftar() {
+fun LayarDaftar(
+    arrangement: Arrangement.Vertical = Arrangement.spacedBy(8.dp)
+) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .height(200.dp)
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = arrangement
     ) {
         Text("Proyektor mati")
         Text("AC rusak")
