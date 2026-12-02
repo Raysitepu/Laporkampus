@@ -274,4 +274,17 @@ class LiveCodingP2Test {
         assertEquals(true, denganFoto.adaFoto())
         assertEquals(false, fotoKosong.adaFoto())
     }
+    @Test
+    fun ujiAsyncSatuBaris() = runBlocking {
+        val waktu = measureTimeMillis {
+            val laporan = async { ambilLaporan(7) }.await()
+
+            val riwayat = async { ambilRiwayat(7, 800L) }.await()
+
+            println(laporan.judul)
+            println(riwayat)
+        }
+
+        println("Total waktu: $waktu ms")
+    }
 }
