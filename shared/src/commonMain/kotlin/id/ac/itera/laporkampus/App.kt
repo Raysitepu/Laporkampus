@@ -21,7 +21,10 @@ fun App() {
             Box(
                 contentAlignment = Alignment.Center
             ) {
-                LayarDaftar(Arrangement.spacedBy(8.dp))
+                BarisLokasi(
+                    lokasi = "GKU 1 R201",
+                    waktu = "08.30"
+                )
             }
         }
     }
