@@ -25,10 +25,17 @@ fun FormLaporanScreen(
             style = MaterialTheme.typography.headlineSmall
         )
 
-        KolomTeks(
-            nilai = state.judul,
-            onNilaiChange = vm::ubahJudul,
-            label = "Judul"
+        TextField(
+            value = state.judul,
+            onValueChange = vm::ubahJudul,
+            label = { Text("Judul") },
+            isError = state.galatJudul != null,
+            modifier = Modifier.fillMaxWidth(),
+            supportingText = {
+                state.galatJudul?.let {
+                    Text(it)
+                }
+            }
         )
 
         Text("${state.judul.length} dari 40 karakter")
