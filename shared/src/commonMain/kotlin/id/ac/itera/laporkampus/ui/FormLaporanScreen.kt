@@ -1,3 +1,4 @@
+
 package id.ac.itera.laporkampus.ui
 
 import androidx.compose.foundation.layout.*
@@ -10,15 +11,25 @@ import kotlin.math.roundToInt
 
 @Composable
 fun FormLaporanScreen(
-    vm: FormLaporanViewModel = viewModel()
+    selesai: () -> Unit = {},
+    vm: FormLaporanViewModel = viewModel {
+        FormLaporanViewModel()
+    }
 ) {
     val state by vm.uiState.collectAsState()
+
+    LaunchedEffect(state.pesan) {
+        if (state.pesan != null) {
+            selesai()
+        }
+    }
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement =
+            Arrangement.spacedBy(12.dp)
     ) {
         Text(
             text = "Form Laporan",
