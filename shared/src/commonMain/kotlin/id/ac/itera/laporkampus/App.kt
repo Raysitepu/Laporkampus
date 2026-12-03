@@ -15,7 +15,7 @@ import id.ac.itera.laporkampus.ui.DaftarLaporanP4
 fun App() {
 
     var bukaForm by rememberSaveable {
-        mutableStateOf(true)
+        mutableStateOf(false)
     }
 
     val vm: FormLaporanViewModel = viewModel()
