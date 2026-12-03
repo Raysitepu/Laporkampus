@@ -26,7 +26,6 @@ fun FormLaporanVariabelBiasa() {
     }
 }
 
-// Percobaan remember dan mutableStateOf
 @Composable
 fun FormLaporan() {
     var judul by remember { mutableStateOf("") }
@@ -34,7 +33,10 @@ fun FormLaporan() {
     Column {
         TextField(
             value = judul,
-            onValueChange = { judul = it },
+            onValueChange = {
+                judul = it
+                println(it)
+            },
             label = { Text("Judul") }
         )
 
