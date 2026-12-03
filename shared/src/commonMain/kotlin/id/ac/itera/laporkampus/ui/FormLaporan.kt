@@ -61,7 +61,6 @@ fun FormLaporanSaveable() {
     }
 }
 
-// Percobaan State Hoisting
 @Composable
 fun FormLaporanHoisting() {
     var judul by rememberSaveable {
@@ -99,5 +98,16 @@ fun FormLaporanHoisting() {
             onNilaiChange = { deskripsi = it },
             label = "Deskripsi"
         )
+
+        Button(
+            onClick = {
+                judul = ""
+                lokasi = ""
+                deskripsi = ""
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Kosongkan")
+        }
     }
 }
