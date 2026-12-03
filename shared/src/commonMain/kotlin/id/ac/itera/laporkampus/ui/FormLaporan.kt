@@ -15,7 +15,10 @@ fun FormLaporanVariabelBiasa() {
     Column {
         TextField(
             value = judul,
-            onValueChange = { judul = it },
+            onValueChange = {
+                judul = it
+                println(it)
+            },
             label = { Text("Judul") }
         )
 
