@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlin.math.roundToInt
+import id.ac.itera.laporkampus.platform.rememberAmbilFoto
 
 @Composable
 fun FormLaporanScreen(
@@ -16,6 +17,7 @@ fun FormLaporanScreen(
     }
 ) {
     val state by vm.uiState.collectAsState()
+    val ambilFoto = rememberAmbilFoto(vm::lampirkanFoto, vm::pesan)
 
     LaunchedEffect(state.pesan) {
         if (state.pesan == "Laporan terkirim" || state.pesan?.startsWith("Tersimpan offline.") == true) {
@@ -57,6 +59,11 @@ fun FormLaporanScreen(
             label = "Lokasi"
         )
 
+        OutlinedButton(ambilFoto, enabled = !state.sedangMengirim) { Text("Ambil foto bukti") }
+        state.foto?.let { foto ->
+            Text("Foto terlampir: ${foto.size / 1024} KB")
+            TextButton({ vm.lampirkanFoto(null) }) { Text("Hapus foto") }
+        }
         if (state.drafTersimpan) Text("Draf tersimpan di perangkat")
         TextButton(vm::hapusDraf, enabled = !state.sedangMengirim) { Text("Hapus draf") }
         Text("Prioritas: ${state.prioritas}")

@@ -37,6 +37,14 @@ submission or Hapus draf clears the draft. Desktop stores its database under
 ~/.laporkampus; mobile targets use application-private storage.
 The report schema reserves optional attachment and classification fields for later modules.
 
+## P8 - Photo attachments
+
+Ambil foto bukti requests Android camera permission only when pressed. Denial or
+cancellation preserves the form and permits submission without a photo. Desktop
+selects JPEG/PNG files, and iOS uses its photo library. Photos are limited to 5 MB,
+stored with drafts/reports, and included in the REST submission.
+Native permission dialogs require manual device checks; iOS execution requires macOS/Xcode.
+
 ## Build
 
 Use the checked-in Gradle Wrapper, configured JDK 21 toolchain, and Android SDK 37.
