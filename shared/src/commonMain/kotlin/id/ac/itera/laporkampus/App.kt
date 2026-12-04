@@ -46,7 +46,7 @@ fun LaporKampusApp() {
                         selected = entry?.destination
                             ?.hasRoute(tab.rute::class) == true,
                         onClick = {
-                            nav.navigate(tab.rute)
+                            pindahTab(nav, tab.rute)
                         },
                         icon = {
                             Text(tab.ikon)
