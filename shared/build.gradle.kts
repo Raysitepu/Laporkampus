@@ -1,4 +1,3 @@
-
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -24,8 +23,12 @@ kotlin {
 
     android {
         namespace = "id.ac.itera.laporkampus.shared"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
-        minSdk = libs.versions.android.minSdk.get().toInt()
+
+        compileSdk =
+            libs.versions.android.compileSdk.get().toInt()
+
+        minSdk =
+            libs.versions.android.minSdk.get().toInt()
 
         compilerOptions {
             jvmTarget = JvmTarget.JVM_11
@@ -42,14 +45,18 @@ kotlin {
         withDeviceTestBuilder {
             sourceSetTreeName = "test"
         }.configure {
-            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+            instrumentationRunner =
+                "androidx.test.runner.AndroidJUnitRunner"
         }
     }
 
     sourceSets {
+
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
+
+            implementation(libs.ktor.client.okhttp)
         }
 
         commonMain.dependencies {
@@ -63,8 +70,22 @@ kotlin {
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.kotlinx.coroutines.core)
 
-            // Live Coding Pertemuan 5
+            // Pertemuan 5
             implementation(libs.navigation.compose)
+
+            // Pertemuan 6
+            implementation(libs.ktor.client.core)
+            implementation(libs.ktor.client.content.negotiation)
+            implementation(libs.ktor.serialization.kotlinx.json)
+            implementation(libs.kotlinx.serialization.json)
+        }
+
+        iosMain.dependencies {
+            implementation(libs.ktor.client.darwin)
+        }
+
+        jvmMain.dependencies {
+            implementation(libs.ktor.client.cio)
         }
 
         commonTest.dependencies {

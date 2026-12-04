@@ -1,4 +1,3 @@
-
 package id.ac.itera.laporkampus.ui
 
 import androidx.compose.foundation.layout.*
@@ -16,12 +15,16 @@ import id.ac.itera.laporkampus.model.label
 @Composable
 fun LayarDetail(
     state: DetailUiState,
-    kembali: () -> Unit
+    kembali: () -> Unit,
+    bisaUbahStatus: Boolean = true
 ) {
+
     Column(
         modifier = Modifier.padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement =
+            Arrangement.spacedBy(8.dp)
     ) {
+
         TextButton(onClick = kembali) {
             Text("Kembali")
         }
@@ -29,11 +32,21 @@ fun LayarDetail(
         when (state) {
 
             DetailUiState.Memuat -> {
+
                 CircularProgressIndicator()
             }
 
             DetailUiState.TidakDitemukan -> {
+
                 Text("Laporan tidak ditemukan")
+            }
+
+            is DetailUiState.Gagal -> {
+
+                Text(
+                    state.pesan,
+                    color = MaterialTheme.colorScheme.error
+                )
             }
 
             is DetailUiState.Ada -> {
@@ -49,45 +62,57 @@ fun LayarDetail(
                     color = Color.Gray
                 )
 
-                LabelStatus(state.laporan.status)
+                LabelStatus(
+                    state.laporan.status
+                )
 
-                Text(state.laporan.status.label())
+                Text(
+                    state.laporan.status.label()
+                )
 
-                Spacer(Modifier.height(16.dp))
+                if (bisaUbahStatus) {
 
-                Button(
-                    onClick = {
-                        PenyimpananLaporan.ubahStatus(
-                            state.laporan.id,
-                            StatusLaporan.Baru
-                        )
-                    }
-                ) {
-                    Text("Ubah Menjadi Baru")
-                }
+                    Spacer(Modifier.height(16.dp))
 
-                Button(
-                    onClick = {
-                        PenyimpananLaporan.ubahStatus(
-                            state.laporan.id,
-                            StatusLaporan.Diproses("Pak Joko")
-                        )
-                    }
-                ) {
-                    Text("Ubah Menjadi Diproses")
-                }
+                    Button(
+                        onClick = {
 
-                Button(
-                    onClick = {
-                        PenyimpananLaporan.ubahStatus(
-                            state.laporan.id,
-                            StatusLaporan.Selesai(
-                                "Sudah diperbaiki"
+                            PenyimpananLaporan.ubahStatus(
+                                state.laporan.id,
+                                StatusLaporan.Baru
                             )
-                        )
+                        }
+                    ) {
+                        Text("Ubah Menjadi Baru")
                     }
-                ) {
-                    Text("Ubah Menjadi Selesai")
+
+                    Button(
+                        onClick = {
+
+                            PenyimpananLaporan.ubahStatus(
+                                state.laporan.id,
+                                StatusLaporan.Diproses(
+                                    "Pak Joko"
+                                )
+                            )
+                        }
+                    ) {
+                        Text("Ubah Menjadi Diproses")
+                    }
+
+                    Button(
+                        onClick = {
+
+                            PenyimpananLaporan.ubahStatus(
+                                state.laporan.id,
+                                StatusLaporan.Selesai(
+                                    "Sudah diperbaiki"
+                                )
+                            )
+                        }
+                    ) {
+                        Text("Ubah Menjadi Selesai")
+                    }
                 }
             }
         }

@@ -1,4 +1,3 @@
-
 package id.ac.itera.laporkampus.ui
 
 import androidx.compose.foundation.layout.*
@@ -19,7 +18,7 @@ fun FormLaporanScreen(
     val state by vm.uiState.collectAsState()
 
     LaunchedEffect(state.pesan) {
-        if (state.pesan != null) {
+        if (state.pesan == "Laporan terkirim") {
             selesai()
         }
     }
@@ -42,6 +41,7 @@ fun FormLaporanScreen(
             label = { Text("Judul") },
             isError = state.galatJudul != null,
             modifier = Modifier.fillMaxWidth(),
+            enabled = !state.sedangMengirim,
             supportingText = {
                 state.galatJudul?.let {
                     Text(it)
@@ -65,7 +65,8 @@ fun FormLaporanScreen(
                 vm.ubahPrioritas(it.roundToInt())
             },
             valueRange = 1f..5f,
-            steps = 3
+            steps = 3,
+            enabled = !state.sedangMengirim
         )
 
         Button(
@@ -73,15 +74,23 @@ fun FormLaporanScreen(
             enabled = state.bisaKirim,
             modifier = Modifier.fillMaxWidth()
         ) {
-            if (state.sedangMengirim) {
-                Text("Sedang mengirim...")
-            } else {
-                Text("Kirim Laporan")
-            }
+            Text(
+                if (state.sedangMengirim)
+                    "Sedang mengirim..."
+                else
+                    "Kirim Laporan"
+            )
         }
 
         state.pesan?.let {
-            Text(it)
+            Text(
+                text = it,
+                color = if (it == "Laporan terkirim") {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.error
+                }
+            )
         }
     }
 }
