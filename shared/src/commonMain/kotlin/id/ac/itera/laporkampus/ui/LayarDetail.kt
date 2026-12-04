@@ -9,6 +9,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import id.ac.itera.laporkampus.data.PenyimpananLaporan
+import id.ac.itera.laporkampus.model.StatusLaporan
 import id.ac.itera.laporkampus.model.label
 
 @Composable
@@ -25,6 +27,7 @@ fun LayarDetail(
         }
 
         when (state) {
+
             DetailUiState.Memuat -> {
                 CircularProgressIndicator()
             }
@@ -34,6 +37,7 @@ fun LayarDetail(
             }
 
             is DetailUiState.Ada -> {
+
                 Text(
                     state.laporan.judul,
                     fontSize = 24.sp,
@@ -48,6 +52,43 @@ fun LayarDetail(
                 LabelStatus(state.laporan.status)
 
                 Text(state.laporan.status.label())
+
+                Spacer(Modifier.height(16.dp))
+
+                Button(
+                    onClick = {
+                        PenyimpananLaporan.ubahStatus(
+                            state.laporan.id,
+                            StatusLaporan.Baru
+                        )
+                    }
+                ) {
+                    Text("Ubah Menjadi Baru")
+                }
+
+                Button(
+                    onClick = {
+                        PenyimpananLaporan.ubahStatus(
+                            state.laporan.id,
+                            StatusLaporan.Diproses("Pak Joko")
+                        )
+                    }
+                ) {
+                    Text("Ubah Menjadi Diproses")
+                }
+
+                Button(
+                    onClick = {
+                        PenyimpananLaporan.ubahStatus(
+                            state.laporan.id,
+                            StatusLaporan.Selesai(
+                                "Sudah diperbaiki"
+                            )
+                        )
+                    }
+                ) {
+                    Text("Ubah Menjadi Selesai")
+                }
             }
         }
     }
