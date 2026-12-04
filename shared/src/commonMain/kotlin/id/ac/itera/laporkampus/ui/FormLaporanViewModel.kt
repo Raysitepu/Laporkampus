@@ -2,6 +2,7 @@ package id.ac.itera.laporkampus.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import id.ac.itera.laporkampus.ai.*
 import id.ac.itera.laporkampus.data.*
 import id.ac.itera.laporkampus.model.Laporan
 import kotlinx.coroutines.*
@@ -56,6 +57,9 @@ class FormLaporanViewModel(
         ubah { it.copy(foto = foto) }
     }
     fun pesan(teks: String) { _uiState.update { it.copy(pesan = teks) } }
+    fun terapkanSaran(saran: SaranLaporan) {
+        if (saran.valid()) ubah { it.copy(kategori = saran.kategori, lokasi = saran.gedung, urgensi = saran.urgensi) }
+    }
     fun hapusDraf() {
         if (_uiState.value.sedangMengirim) return
         diubah = true; pemuatan.cancel()

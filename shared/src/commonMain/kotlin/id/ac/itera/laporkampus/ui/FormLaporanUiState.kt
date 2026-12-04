@@ -1,7 +1,6 @@
 package id.ac.itera.laporkampus.ui
 
-internal val KATEGORI = listOf("Fasilitas", "Kebersihan", "Keamanan", "Lainnya")
-internal val URGENSI = listOf("Rendah", "Sedang", "Tinggi")
+import id.ac.itera.laporkampus.ai.*
 
 data class FormLaporanUiState(
     val judul: String = "", val lokasi: String = "", val prioritas: Int = 3,

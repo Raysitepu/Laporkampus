@@ -45,6 +45,21 @@ selects JPEG/PNG files, and iOS uses its photo library. Photos are limited to 5 
 stored with drafts/reports, and included in the REST submission.
 Native permission dialogs require manual device checks; iOS execution requires macOS/Xcode.
 
+## P9 - Structured Gemini assistance
+
+Set GEMINI_API_KEY locally to enable Gemini; otherwise the screen explicitly uses
+demo suggestions. GEMINI_MODEL overrides the model. Keys never belong in Git.
+The request uses a JSON schema for category, building, urgency, and reason.
+Pakai di form only prefills editable fields; the user still submits the report.
+Abaikan removes the suggestion and preserves the description.
+
+Ten reference cases and a labelled demo result are in evaluasi/. Demo accuracy is
+not Gemini accuracy. Run live evaluation only after configuring a local key:
+
+```powershell
+.\gradlew.bat :shared:jvmTest --tests "*EvaluationTest*" -PrunGeminiEvaluation=true
+```
+
 ## Build
 
 Use the checked-in Gradle Wrapper, configured JDK 21 toolchain, and Android SDK 37.

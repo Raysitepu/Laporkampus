@@ -39,6 +39,8 @@ android {
         versionCode = 1
         versionName = "1.0"
         buildConfigField("String", "LAPORKAMPUS_API_URL", literalJava(nilaiKonfigurasi("LAPORKAMPUS_API_URL", "http://10.0.2.2:18080")))
+        buildConfigField("String", "GEMINI_API_KEY", literalJava(nilaiKonfigurasi("GEMINI_API_KEY", "")))
+        buildConfigField("String", "GEMINI_MODEL", literalJava(nilaiKonfigurasi("GEMINI_MODEL", "gemini-3.8-flash")))
     }
     packaging {
         resources {

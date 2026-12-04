@@ -12,6 +12,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.*
 import androidx.navigation.toRoute
+import id.ac.itera.laporkampus.ai.*
+import id.ac.itera.laporkampus.di.KonfigurasiAplikasi
 import id.ac.itera.laporkampus.data.*
 import id.ac.itera.laporkampus.db.LaporKampusDb
 import id.ac.itera.laporkampus.model.Laporan
@@ -21,14 +23,16 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.decodeFromString
 
 @Composable
-fun App(baseUrl: String = BASE_URL, driverFactory: DriverFactory? = null) {
+fun App(konfigurasi: KonfigurasiAplikasi = KonfigurasiAplikasi(), driverFactory: DriverFactory? = null) {
     MaterialTheme {
-        Surface(Modifier.fillMaxSize().safeContentPadding()) { LaporKampusApp(baseUrl, driverFactory) }
+        Surface(Modifier.fillMaxSize().safeContentPadding()) { LaporKampusApp(konfigurasi, driverFactory) }
     }
 }
 
 @Composable
-fun LaporKampusApp(baseUrl: String = BASE_URL, driverFactory: DriverFactory? = null) {
+fun LaporKampusApp(konfigurasi: KonfigurasiAplikasi, driverFactory: DriverFactory?) {
+    val baseUrl = konfigurasi.apiUrl
+    var saran by remember { mutableStateOf<SaranLaporan?>(null) }
     val driver = remember(driverFactory) { driverFactory?.createDriver() }
     val db = remember(driver) { driver?.let { LaporKampusDb(it) } }
     val client = remember(baseUrl) { buatClient() }
@@ -60,10 +64,15 @@ fun LaporKampusApp(baseUrl: String = BASE_URL, driverFactory: DriverFactory? = n
             }
             composable<RuteForm> {
                 val vm = viewModel { FormLaporanViewModel(sumber, draf) }
+                LaunchedEffect(vm) { saran?.let { vm.terapkanSaran(it); saran = null } }
                 FormLaporanScreen(selesai = { nav.popBackStack() }, vm = vm)
             }
             composable<RuteAsisten> {
-                PercobaanLiveCodingP6({ nav.navigate(RuteDetail(999)) }, true)
+                val vm = viewModel {
+                    AsistenViewModel(if (konfigurasi.kunciGemini.isBlank()) AsistenPalsu()
+                        else AsistenGemini(client, konfigurasi.kunciGemini, konfigurasi.modelGemini))
+                }
+                AsistenScreen(vm, konfigurasi.kunciGemini.isBlank()) { saran = it; nav.navigate(RuteForm) }
             }
             composable<RuteProfil> {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

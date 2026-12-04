@@ -95,6 +95,8 @@ kotlin {
             implementation(libs.ktor.client.cio)
         }
 
+        jvmTest.dependencies { implementation(libs.kotlin.testJunit) }
+
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
@@ -114,3 +116,9 @@ dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
 }
 sqldelight { databases { create("LaporKampusDb") { packageName.set("id.ac.itera.laporkampus.db") } } }
+
+tasks.withType<Test>().configureEach {
+    systemProperty("projectRoot", rootProject.projectDir.absolutePath)
+    systemProperty("runGeminiEvaluation", providers.gradleProperty("runGeminiEvaluation").orElse("false").get())
+    if (providers.gradleProperty("runGeminiEvaluation").orElse("false").get() == "true") outputs.upToDateWhen { false }
+}
