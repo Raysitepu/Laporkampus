@@ -18,6 +18,7 @@ import id.ac.itera.laporkampus.ui.LayarDaftar
 import id.ac.itera.laporkampus.ui.LayarDetail
 import id.ac.itera.laporkampus.ui.DetailViewModel
 import id.ac.itera.laporkampus.ui.FormLaporanScreen
+import androidx.compose.runtime.saveable.rememberSaveable
 
 @Composable
 fun App() {
@@ -105,11 +106,35 @@ fun LaporKampusApp() {
                 )
             }
 
+
             composable<RuteAsisten> {
+
+                var pesan by rememberSaveable {
+                    mutableStateOf("")
+                }
+
                 Column(
-                    modifier = Modifier.padding(16.dp)
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(16.dp),
+                    verticalArrangement =
+                        Arrangement.spacedBy(12.dp)
                 ) {
-                    Text("Asisten AI, diisi di Modul 9")
+                    Text(
+                        text = "Asisten AI",
+                        style = MaterialTheme.typography.headlineMedium
+                    )
+
+                    OutlinedTextField(
+                        value = pesan,
+                        onValueChange = {
+                            pesan = it
+                        },
+                        label = {
+                            Text("Masukkan pesan")
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
             }
 
