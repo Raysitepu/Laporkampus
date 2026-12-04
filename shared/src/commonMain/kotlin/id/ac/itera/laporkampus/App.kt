@@ -273,14 +273,15 @@ fun PercobaanLiveCodingP6(
         }
     """.trimIndent()
 
-    val laporan = remember {
-
-        Json {
-            ignoreUnknownKeys = true
-        }.decodeFromString<LaporanDto>(
-            jsonServer
-        ).keLaporan()
+    val hasilDto = remember {
+        runCatching {
+            jsonJaringan
+                .decodeFromString<LaporanDto>(jsonServer)
+                .keLaporan()
+        }
     }
+
+    val laporan = hasilDto.getOrNull()
 
     LaunchedEffect(Unit) {
 
@@ -358,10 +359,21 @@ fun PercobaanLiveCodingP6(
                 MaterialTheme.typography.titleMedium
         )
 
-        Text("ID: ${laporan.id}")
-        Text("Judul: ${laporan.judul}")
-        Text("Lokasi: ${laporan.lokasi}")
-        Text("Status: ${laporan.status}")
+        if (laporan != null) {
+
+            Text("ID: ${laporan.id}")
+            Text("Judul: ${laporan.judul}")
+            Text("Lokasi: ${laporan.lokasi}")
+            Text("Status: ${laporan.status}")
+
+        } else {
+
+            Text(
+                text = hasilDto.exceptionOrNull()?.message
+                    ?: "Gagal membaca JSON",
+                color = MaterialTheme.colorScheme.error
+            )
+        }
 
         HorizontalDivider()
 

@@ -6,14 +6,14 @@ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
+val jsonJaringan = Json {
+    ignoreUnknownKeys = true
+}
+
 fun buatClient() = HttpClient {
 
     install(ContentNegotiation) {
-        json(
-            Json {
-                ignoreUnknownKeys = true
-            }
-        )
+        json(jsonJaringan)
     }
 
     install(HttpTimeout) {
