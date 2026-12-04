@@ -9,7 +9,11 @@ import kotlinx.coroutines.flow.map
 
 class SumberLaporanPalsu(
     private val reaktif: Boolean = false
-) : Sumber<Laporan> {
+) : SumberTerpantau {
+    override fun pantauSemua() = PenyimpananLaporan.daftar
+    override suspend fun segarkan() { delay(500) }
+    override suspend fun ubahStatus(id: Int, status: StatusLaporan) = PenyimpananLaporan.ubahStatus(id, status)
+
 
     override suspend fun semua(): List<Laporan> {
         delay(500)

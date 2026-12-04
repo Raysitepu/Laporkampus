@@ -26,17 +26,15 @@ fun DaftarScreen(
                 CircularProgressIndicator()
 
             is DaftarUiState.Berhasil ->
-                LayarDaftar(
-                    s.laporan,
-                    bukaDetail,
-                    bukaForm
-                )
+                Column {
+                    s.pesanOffline?.let { Text(it); TextButton(onClick = vm::muat) { Text("Coba lagi") } }
+                    LayarDaftar(s.laporan, bukaDetail, bukaForm)
+                }
 
-            is DaftarUiState.Gagal ->
-                PesanGagal(
-                    s.pesan,
-                    vm::muat
-                )
+            is DaftarUiState.Gagal -> Column {
+                PesanGagal(s.pesan, vm::muat)
+                OutlinedButton(onClick = bukaForm) { Text("Buat laporan offline") }
+            }
         }
     }
 }

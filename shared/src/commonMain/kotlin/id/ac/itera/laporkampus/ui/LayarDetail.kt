@@ -16,7 +16,8 @@ import id.ac.itera.laporkampus.model.label
 fun LayarDetail(
     state: DetailUiState,
     kembali: () -> Unit,
-    bisaUbahStatus: Boolean = true
+    bisaUbahStatus: Boolean = true,
+    ubahStatus: (StatusLaporan) -> Unit = { }
 ) {
 
     Column(
@@ -57,6 +58,8 @@ fun LayarDetail(
                     fontWeight = FontWeight.Bold
                 )
 
+                if (state.laporan.menungguSinkron) Text("Menunggu sinkronisasi")
+                Text("Kategori: ${state.laporan.kategori} | Urgensi: ${state.laporan.urgensi}")
                 Text(
                     state.laporan.lokasi,
                     color = Color.Gray
@@ -71,16 +74,14 @@ fun LayarDetail(
                 )
 
                 if (bisaUbahStatus) {
+                    Text("Simulasi status lokal; sinkronisasi server dapat menggantinya.")
 
                     Spacer(Modifier.height(16.dp))
 
                     Button(
                         onClick = {
 
-                            PenyimpananLaporan.ubahStatus(
-                                state.laporan.id,
-                                StatusLaporan.Baru
-                            )
+                            ubahStatus(StatusLaporan.Baru)
                         }
                     ) {
                         Text("Ubah Menjadi Baru")
@@ -89,12 +90,9 @@ fun LayarDetail(
                     Button(
                         onClick = {
 
-                            PenyimpananLaporan.ubahStatus(
-                                state.laporan.id,
-                                StatusLaporan.Diproses(
+                            ubahStatus(StatusLaporan.Diproses(
                                     "Pak Joko"
-                                )
-                            )
+                                ))
                         }
                     ) {
                         Text("Ubah Menjadi Diproses")
@@ -103,12 +101,9 @@ fun LayarDetail(
                     Button(
                         onClick = {
 
-                            PenyimpananLaporan.ubahStatus(
-                                state.laporan.id,
-                                StatusLaporan.Selesai(
+                            ubahStatus(StatusLaporan.Selesai(
                                     "Sudah diperbaiki"
-                                )
-                            )
+                                ))
                         }
                     ) {
                         Text("Ubah Menjadi Selesai")

@@ -17,7 +17,11 @@ captures
 !*.xcworkspace/contents.xcworkspacedata
 **/xcshareddata/WorkspaceSettings.xcsettings
 node_modules/
-
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+.env
 __pycache__/
 laporkampus-server.json
 laporkampus-server.tmp

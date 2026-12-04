@@ -1,0 +1,33 @@
+CREATE TABLE LaporanEntity (
+  id INTEGER NOT NULL PRIMARY KEY,
+  judul TEXT NOT NULL,
+  lokasi TEXT NOT NULL,
+  status TEXT NOT NULL,
+  keterangan TEXT,
+  kategori TEXT NOT NULL,
+  urgensi TEXT NOT NULL,
+  foto BLOB,
+  menunggu INTEGER NOT NULL DEFAULT 0,
+  client_id TEXT
+);
+
+semua:
+SELECT * FROM LaporanEntity ORDER BY CASE WHEN id < 0 THEN 0 ELSE 1 END, ABS(id) DESC;
+
+byId:
+SELECT * FROM LaporanEntity WHERE id = ?;
+
+simpan:
+INSERT OR REPLACE INTO LaporanEntity VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+hapus:
+DELETE FROM LaporanEntity WHERE id = ?;
+
+hapusTersinkron:
+DELETE FROM LaporanEntity WHERE menunggu = 0;
+
+idLokal:
+SELECT MIN(id) FROM LaporanEntity;
+
+antrean:
+SELECT * FROM LaporanEntity WHERE menunggu = 1;

@@ -18,7 +18,7 @@ fun FormLaporanScreen(
     val state by vm.uiState.collectAsState()
 
     LaunchedEffect(state.pesan) {
-        if (state.pesan == "Laporan terkirim") {
+        if (state.pesan == "Laporan terkirim" || state.pesan?.startsWith("Tersimpan offline.") == true) {
             selesai()
         }
     }
@@ -57,6 +57,8 @@ fun FormLaporanScreen(
             label = "Lokasi"
         )
 
+        if (state.drafTersimpan) Text("Draf tersimpan di perangkat")
+        TextButton(vm::hapusDraf, enabled = !state.sedangMengirim) { Text("Hapus draf") }
         Text("Prioritas: ${state.prioritas}")
 
         Slider(

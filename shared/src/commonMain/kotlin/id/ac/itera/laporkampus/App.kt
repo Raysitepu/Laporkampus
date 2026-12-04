@@ -10,238 +10,65 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
+import androidx.navigation.compose.*
 import androidx.navigation.toRoute
 import id.ac.itera.laporkampus.data.*
+import id.ac.itera.laporkampus.db.LaporKampusDb
 import id.ac.itera.laporkampus.model.Laporan
 import id.ac.itera.laporkampus.nav.*
 import id.ac.itera.laporkampus.ui.*
-import kotlinx.serialization.json.Json
+import kotlinx.coroutines.launch
 import kotlinx.serialization.decodeFromString
 
 @Composable
-fun App(baseUrl: String = BASE_URL) {
-
+fun App(baseUrl: String = BASE_URL, driverFactory: DriverFactory? = null) {
     MaterialTheme {
-
-        Surface(
-            modifier = Modifier
-                .fillMaxSize()
-                .safeContentPadding()
-        ) {
-
-            LaporKampusApp(baseUrl)
-        }
+        Surface(Modifier.fillMaxSize().safeContentPadding()) { LaporKampusApp(baseUrl, driverFactory) }
     }
 }
 
 @Composable
-fun LaporKampusApp(baseUrl: String = BASE_URL) {
-
-    val client = remember {
-
-        if (baseUrl.isNotBlank()) {
-            buatClient()
-        } else {
-            null
-        }
+fun LaporKampusApp(baseUrl: String = BASE_URL, driverFactory: DriverFactory? = null) {
+    val driver = remember(driverFactory) { driverFactory?.createDriver() }
+    val db = remember(driver) { driver?.let { LaporKampusDb(it) } }
+    val client = remember(baseUrl) { buatClient() }
+    val sumber: Sumber<Laporan> = remember(db, client) {
+        if (db != null) SumberLaporanOffline(db, LaporanApi(client, baseUrl)) else SumberLaporanPalsu(reaktif = true)
     }
-
-    val sumber: Sumber<Laporan> = remember(client, baseUrl) {
-
-        if (client != null) {
-
-            SumberLaporanJaringan(
-                LaporanApi(client, baseUrl)
-            )
-
-        } else {
-
-            SumberLaporanPalsu(
-                reaktif = true
-            )
-        }
-    }
-
-    DisposableEffect(client) {
-
-        onDispose {
-            client?.close()
-        }
-    }
-
+    val draf = remember(db) { db?.let { PenyimpanDrafSql(it) } }
+    DisposableEffect(driver, client) { onDispose { client.close(); driver?.close() } }
     val nav = rememberNavController()
-
     val entry by nav.currentBackStackEntryAsState()
-
-    var revisi by rememberSaveable {
-        mutableIntStateOf(0)
-    }
-
-    Scaffold(
-
-        bottomBar = {
-
-            NavigationBar {
-
-                TAB.forEach { tab ->
-
-                    NavigationBarItem(
-
-                        selected = entry?.destination
-                            ?.hasRoute(
-                                tab.rute::class
-                            ) == true,
-
-                        onClick = {
-                            pindahTab(nav, tab.rute)
-                        },
-
-                        icon = {
-                            Text(tab.ikon)
-                        },
-
-                        label = {
-                            Text(tab.label)
-                        }
-                    )
-                }
-            }
-        }
-
-    ) { padding ->
-
-        NavHost(
-            navController = nav,
-            startDestination = RuteBeranda,
-
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-        ) {
-
-            // Layar Beranda
+    val scope = rememberCoroutineScope()
+    Scaffold(bottomBar = {
+        NavigationBar { TAB.forEach { tab ->
+            NavigationBarItem(selected = entry?.destination?.hasRoute(tab.rute::class) == true,
+                onClick = { pindahTab(nav, tab.rute) }, icon = { Text(tab.ikon) }, label = { Text(tab.label) })
+        } }
+    }) { padding ->
+        NavHost(navController = nav, startDestination = RuteBeranda, modifier = Modifier.fillMaxSize().padding(padding)) {
             composable<RuteBeranda> {
-
-                val vm = viewModel {
-                    DaftarViewModel(sumber)
-                }
-
-                LaunchedEffect(revisi) {
-                    if (revisi > 0) {
-                        vm.muat()
-                    }
-                }
-
-                DaftarScreen(
-                    vm = vm,
-
-                    bukaDetail = { id ->
-
-                        nav.navigate(
-                            RuteDetail(id)
-                        )
-                    },
-
-                    bukaForm = {
-
-                        nav.navigate(RuteForm)
-                    }
-                )
+                val vm = viewModel { DaftarViewModel(sumber) }
+                DaftarScreen(vm, bukaDetail = { nav.navigate(RuteDetail(it)) }, bukaForm = { nav.navigate(RuteForm) })
             }
-
-            // Layar Detail
-            composable<RuteDetail> { entry ->
-
-                val id =
-                    entry.toRoute<RuteDetail>().id
-
-                val vm = viewModel {
-
-                    DetailViewModel(
-                        id,
-                        sumber
-                    )
-                }
-
+            composable<RuteDetail> { tujuan ->
+                val id = tujuan.toRoute<RuteDetail>().id
+                val vm = viewModel(key = "detail-$id") { DetailViewModel(id, sumber) }
                 val state by vm.uiState.collectAsState()
-
-                LayarDetail(
-                    state = state,
-
-                    kembali = {
-
-                        revisi++
-
-                        nav.popBackStack()
-                    },
-
-                    bisaUbahStatus = client == null
-                )
+                LayarDetail(state, kembali = { nav.popBackStack() }, bisaUbahStatus = sumber is SumberTerpantau,
+                    ubahStatus = { status -> scope.launch { (sumber as? SumberTerpantau)?.ubahStatus(id, status) } })
             }
-
-            // Layar Form
             composable<RuteForm> {
-
-                val vm = viewModel {
-
-                    FormLaporanViewModel(
-                        sumber
-                    )
-                }
-
-                FormLaporanScreen(
-
-                    vm = vm,
-
-                    selesai = {
-
-                        revisi++
-
-                        nav.popBackStack()
-                    }
-                )
+                val vm = viewModel { FormLaporanViewModel(sumber, draf) }
+                FormLaporanScreen(selesai = { nav.popBackStack() }, vm = vm)
             }
-
-            // Percobaan Live Coding P6
             composable<RuteAsisten> {
-
-                PercobaanLiveCodingP6(
-
-                    bukaIdSalah = {
-
-                        nav.navigate(
-                            RuteDetail(999)
-                        )
-                    },
-
-                    modeJaringan = client != null
-                )
+                PercobaanLiveCodingP6({ nav.navigate(RuteDetail(999)) }, true)
             }
-
-            // Layar Profil
             composable<RuteProfil> {
-
-                Column(
-                    modifier = Modifier.padding(16.dp),
-
-                    verticalArrangement =
-                        Arrangement.spacedBy(8.dp)
-                ) {
-
-                    Text(
-                        "Profil",
-                        style =
-                            MaterialTheme.typography.headlineMedium
-                    )
-
-                    Text("Ray Regan Sitepu")
-                    Text("123140047")
-                    Text("Teknik Informatika")
-                    Text("Institut Teknologi Sumatera")
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("LaporKampus", style = MaterialTheme.typography.headlineSmall)
+                    Text(sapaan()); Text("Ray Regan Sitepu - 123140047")
                 }
             }
         }

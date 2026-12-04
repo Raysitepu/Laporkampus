@@ -1,6 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
+    alias(libs.plugins.sqldelight)
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
@@ -53,6 +54,7 @@ kotlin {
     sourceSets {
 
         androidMain.dependencies {
+            implementation(libs.sqldelight.android)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
 
@@ -60,6 +62,8 @@ kotlin {
         }
 
         commonMain.dependencies {
+            implementation(libs.sqldelight.runtime)
+            implementation(libs.sqldelight.coroutines)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
@@ -81,10 +85,12 @@ kotlin {
         }
 
         iosMain.dependencies {
+            implementation(libs.sqldelight.native)
             implementation(libs.ktor.client.darwin)
         }
 
         jvmMain.dependencies {
+            implementation(libs.sqldelight.jvm)
             implementation(libs.ktor.client.cio)
         }
 
@@ -106,3 +112,4 @@ kotlin {
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
 }
+sqldelight { databases { create("LaporKampusDb") { packageName.set("id.ac.itera.laporkampus.db") } } }

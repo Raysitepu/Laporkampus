@@ -1,0 +1,18 @@
+CREATE TABLE Draf (
+  id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),
+  judul TEXT NOT NULL,
+  lokasi TEXT NOT NULL,
+  prioritas INTEGER NOT NULL,
+  kategori TEXT NOT NULL,
+  urgensi TEXT NOT NULL,
+  foto BLOB
+);
+
+simpan:
+INSERT OR REPLACE INTO Draf VALUES (1, ?, ?, ?, ?, ?, ?);
+
+ambil:
+SELECT * FROM Draf WHERE id = 1;
+
+hapus:
+DELETE FROM Draf;

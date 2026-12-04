@@ -27,6 +27,16 @@ reads local.properties). HTTP is permitted only in Android debug builds.
 Use --delay-ms 1200 --fail-first 1 to exercise loading/error/retry.
 Physical devices require a reachable server address; this server is a local exercise fixture.
 
+## P7 - Offline storage and drafts
+
+SQLDelight is the source of truth for the list, details, form, and durable outbox.
+Refresh fetches remote data before replacing synchronized rows. Failed uploads remain
+pending locally and are retried on refresh with a persistent idempotency key.
+Drafts are saved after a 500 ms pause and restored when the form opens. Successful
+submission or Hapus draf clears the draft. Desktop stores its database under
+~/.laporkampus; mobile targets use application-private storage.
+The report schema reserves optional attachment and classification fields for later modules.
+
 ## Build
 
 Use the checked-in Gradle Wrapper, configured JDK 21 toolchain, and Android SDK 37.
