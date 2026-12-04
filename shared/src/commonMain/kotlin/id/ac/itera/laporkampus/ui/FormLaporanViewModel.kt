@@ -34,7 +34,7 @@ class FormLaporanViewModel(
 
         _uiState.update {
             if (it.sedangMengirim) it
-            else it.copy(judul = judul)
+            else it.copy(judul = judul.take(40))
         }
     }
 

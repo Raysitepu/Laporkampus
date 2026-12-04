@@ -9,7 +9,7 @@ data class FormLaporanUiState(
 ) {
     val bisaKirim: Boolean
         get() = !sedangMengirim &&
-                judul.trim().length >= 3 &&
+                judul.trim().length >= 3 && judul.length <= 40 &&
                 lokasi.isNotBlank()
 
     val galatJudul: String?
