@@ -2,6 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.sqldelight)
+    alias(libs.plugins.kover)
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
@@ -54,8 +55,8 @@ kotlin {
     sourceSets {
 
         androidMain.dependencies {
-            implementation(libs.androidx.activity.compose)
             implementation(libs.sqldelight.android)
+            implementation(libs.androidx.activity.compose)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
 
@@ -65,6 +66,9 @@ kotlin {
         commonMain.dependencies {
             implementation(libs.sqldelight.runtime)
             implementation(libs.sqldelight.coroutines)
+            api(libs.koin.core)
+            implementation(libs.koin.compose)
+            implementation(libs.koin.compose.viewmodel)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
@@ -95,10 +99,18 @@ kotlin {
             implementation(libs.ktor.client.cio)
         }
 
-        jvmTest.dependencies { implementation(libs.kotlin.testJunit) }
-
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.koin.test)
+            implementation(libs.ktor.client.mock)
+        }
+
+        jvmTest.dependencies {
+            implementation(libs.kotlin.testJunit)
+            implementation("org.jetbrains.compose.ui:ui-test-junit4:${libs.versions.composeMultiplatform.get()}")
+            implementation(compose.desktop.currentOs)
+            implementation(libs.kotlinx.coroutinesSwing)
         }
 
         getByName("androidHostTest").dependencies {
@@ -115,7 +127,24 @@ kotlin {
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
 }
-sqldelight { databases { create("LaporKampusDb") { packageName.set("id.ac.itera.laporkampus.db") } } }
+
+sqldelight {
+    databases {
+        create("LaporKampusDb") { packageName.set("id.ac.itera.laporkampus.db") }
+    }
+}
+
+kover {
+    reports {
+        filters {
+            excludes {
+                classes("id.ac.itera.laporkampus.db.*", "*ComposableSingletons*", "*BuildConfig*")
+                packages("*.generated.resources")
+            }
+        }
+        verify { rule { minBound(60) } }
+    }
+}
 
 tasks.withType<Test>().configureEach {
     systemProperty("projectRoot", rootProject.projectDir.absolutePath)

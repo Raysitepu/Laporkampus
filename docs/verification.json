@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-04",
+  "platform": "Windows",
+  "tests": {
+    "jvmTest": {
+      "tests": 66,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "testAndroidHostTest": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "serverTests": {
+    "tests": 3,
+    "failures": 0
+  },
+  "coverage": {
+    "coveredLines": 901,
+    "totalLines": 1334,
+    "percentage": 67.54,
+    "minimum": 60
+  },
+  "geminiLiveEvaluation": "Not run: no local API key",
+  "iosRuntime": "Not tested: requires macOS/Xcode",
+  "nativeCameraPermissions": "Manual device checks required; no emulator connected"
+}
