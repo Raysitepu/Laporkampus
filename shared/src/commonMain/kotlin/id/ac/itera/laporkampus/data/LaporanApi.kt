@@ -8,7 +8,7 @@ import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 
-const val BASE_URL = ""
+const val BASE_URL = "http://127.0.0.1:18080"
 
 class LaporanApi(
     private val client: HttpClient,

@@ -10,6 +10,23 @@ Report titles are limited to 40 characters in the ViewModel. Short or blank titl
 
 Five typed destinations use Navigation 2.9.2, aligned with the lifecycle runtime. Bottom tabs preserve their state.
 
+## P6 - REST API
+
+Start the local development server with Python 3:
+
+```powershell
+python server/mock_api.py
+python -m unittest discover -s server -v
+.\gradlew.bat :desktopApp:run
+```
+
+The API implements GET /laporan, GET /laporan/{id}, and POST /laporan.
+Desktop and iOS simulator default to http://127.0.0.1:18080; Android emulator uses
+http://10.0.2.2:18080. Override LAPORKAMPUS_API_URL in the environment (Android also
+reads local.properties). HTTP is permitted only in Android debug builds.
+Use --delay-ms 1200 --fail-first 1 to exercise loading/error/retry.
+Physical devices require a reachable server address; this server is a local exercise fixture.
+
 ## Build
 
 Use the checked-in Gradle Wrapper, configured JDK 21 toolchain, and Android SDK 37.

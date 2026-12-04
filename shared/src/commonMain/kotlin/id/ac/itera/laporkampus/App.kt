@@ -23,7 +23,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.decodeFromString
 
 @Composable
-fun App() {
+fun App(baseUrl: String = BASE_URL) {
 
     MaterialTheme {
 
@@ -33,29 +33,29 @@ fun App() {
                 .safeContentPadding()
         ) {
 
-            LaporKampusApp()
+            LaporKampusApp(baseUrl)
         }
     }
 }
 
 @Composable
-fun LaporKampusApp() {
+fun LaporKampusApp(baseUrl: String = BASE_URL) {
 
     val client = remember {
 
-        if (BASE_URL.isNotBlank()) {
+        if (baseUrl.isNotBlank()) {
             buatClient()
         } else {
             null
         }
     }
 
-    val sumber: Sumber<Laporan> = remember(client) {
+    val sumber: Sumber<Laporan> = remember(client, baseUrl) {
 
         if (client != null) {
 
             SumberLaporanJaringan(
-                LaporanApi(client)
+                LaporanApi(client, baseUrl)
             )
 
         } else {

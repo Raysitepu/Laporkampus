@@ -1,3 +1,5 @@
+import java.util.Properties
+
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -19,6 +21,13 @@ dependencies {
     debugImplementation(libs.compose.uiTooling)
 }
 
+val konfigurasiLokal = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+fun nilaiKonfigurasi(nama: String, bawaan: String): String =
+    System.getenv(nama) ?: konfigurasiLokal.getProperty(nama, bawaan)
+fun literalJava(teks: String) = "\"" + teks.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+
 android {
     namespace = "id.ac.itera.laporkampus"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
@@ -29,6 +38,7 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "LAPORKAMPUS_API_URL", literalJava(nilaiKonfigurasi("LAPORKAMPUS_API_URL", "http://10.0.2.2:18080")))
     }
     packaging {
         resources {
@@ -50,5 +60,6 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }

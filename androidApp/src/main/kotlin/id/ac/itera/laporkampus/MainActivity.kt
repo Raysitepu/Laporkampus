@@ -9,7 +9,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            App()
+            App(BuildConfig.LAPORKAMPUS_API_URL)
         }
     }
 }
