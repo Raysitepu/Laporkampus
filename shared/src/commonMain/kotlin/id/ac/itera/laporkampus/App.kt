@@ -107,6 +107,7 @@ fun LaporKampusApp() {
             }
 
 
+
             composable<RuteAsisten> {
 
                 var pesan by rememberSaveable {
@@ -135,8 +136,17 @@ fun LaporKampusApp() {
                         },
                         modifier = Modifier.fillMaxWidth()
                     )
+
+                    Button(
+                        onClick = {
+                            nav.navigate(RuteDetail(999))
+                        }
+                    ) {
+                        Text("Uji ID Tidak Ditemukan")
+                    }
                 }
             }
+
 
             composable<RuteProfil> {
                 Column(
