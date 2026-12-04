@@ -15,7 +15,7 @@ junit = "4.13.2"
 kotlin = "2.4.21"
 material3 = "1.12.0-alpha03"
 kotlinx-coroutines = "1.11.0"
-navigation = "2.8.0-alpha10"
+navigation = "2.9.2"
 ktor = "3.0.3"
 serialization = "1.7.3"
 
